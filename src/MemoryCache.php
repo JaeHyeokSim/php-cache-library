@@ -57,4 +57,19 @@ class MemoryCache implements CacheInterface {
 
 		$this->data = [];
 	}
+
+    public function remember($key, $ttl, callable $callback) {
+
+        $value = $this->get($key);
+
+        if ($value !== null) {
+            return $value;
+        }
+
+        $value = $callback();
+
+        $this->set($key, $value, $ttl);
+
+        return $value;
+    }
 }
