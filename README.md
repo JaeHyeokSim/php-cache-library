@@ -4,7 +4,9 @@ Simple cache abstraction library for PHP.
 
 ## Features
 
-- CacheInterface
+- CacheInterface abstraction
 - MemoryCache
 - FileCache
 - TTL support
+- has() key existence check
+- remember() helper
