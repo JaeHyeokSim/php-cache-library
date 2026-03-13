@@ -31,6 +31,23 @@ class MemoryCache implements CacheInterface {
 		];
 	}
 
+    public function has($key) {
+
+        if (!isset($this->data[$key])) {
+            return false;
+        }
+
+        $item = $this->data[$key];
+
+        if ($item["expire"] && $item["expire"] < time()) {
+
+            unset($this->data[$key]);
+            return false;
+        }
+
+        return true;
+    }
+
 	public function delete($key) {
 
 		unset($this->data[$key]);

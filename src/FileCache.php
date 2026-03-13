@@ -49,6 +49,25 @@ class FileCache implements CacheInterface {
 		file_put_contents($this->path($key), json_encode($data));
 	}
 
+    public function has($key) {
+
+        $file = $this->path($key);
+
+        if (!file_exists($file)) {
+            return false;
+        }
+
+        $data = json_decode(file_get_contents($file), true);
+
+        if ($data["expire"] && $data["expire"] < time()) {
+
+            unlink($file);
+            return false;
+        }
+
+        return true;
+    }
+
 	public function delete($key) {
 
 		$file = $this->path($key);
